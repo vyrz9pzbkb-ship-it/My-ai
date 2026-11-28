@@ -18,24 +18,32 @@
           <p class="subtitle" id="status">Runs 100% in your browser</p>
         </div>
       </div>
-      <button id="new-chat" class="ghost" type="button" title="Start a new chat" disabled>New chat</button>
+      <div class="controls">
+        <label class="sr-only" for="model">Model</label>
+        <select id="model" class="model-select" title="Choose a model"></select>
+        <button id="new-chat" class="ghost" type="button" title="Clear the conversation" disabled>New chat</button>
+      </div>
     </header>
 
     <main id="chat" class="chat" aria-live="polite">
-      <!-- Intro / loader card -->
+      <!-- Intro card -->
       <section id="intro" class="card">
         <h2>Private AI chat, no strings attached</h2>
         <p>
-          This chat uses <strong>Llama 3.2 1B</strong> running locally on your device with WebGPU.
-          Nothing you type leaves your browser – no account, no API key, no server.
+          Pick a model from the menu above. It runs locally on your device with WebGPU –
+          nothing you type leaves your browser. No account, no API key, no server.
         </p>
         <p class="muted">
-          The first load downloads the model (about 0.9&nbsp;GB) and caches it, so later visits start fast.
-          Wi‑Fi recommended.
+          The first load downloads <strong id="intro-model">the model</strong> (<span id="intro-size">~1 GB</span>)
+          and caches it, so later visits start fast. Wi‑Fi recommended.
         </p>
         <button id="load" class="primary" type="button">Load model &amp; start chatting</button>
+      </section>
 
-        <div id="progress-wrap" class="progress-wrap" hidden>
+      <!-- Loader card (first load and model switches) -->
+      <section id="loader" class="card" hidden>
+        <h2 id="loader-title">Loading model…</h2>
+        <div class="progress-wrap">
           <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
             <div class="progress-bar" id="progress-bar"></div>
           </div>
